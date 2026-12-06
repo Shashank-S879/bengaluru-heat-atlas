@@ -4,8 +4,10 @@ Explore Bengaluru's sampled land surface temperature (LST) in 2015, 2020 and 202
 
 ## Open the website
 
-1. Extract the entire ZIP with **Extract All** in Windows File Explorer.
-2. Open the extracted **Bengaluru-Heat-Atlas** folder.
+[Open the live atlas](https://shashank-s879.github.io/bengaluru-heat-atlas/) or [download the complete source project](Bengaluru-Heat-Atlas-Source.zip) for offline use. Follow the steps below with the source ZIP.
+
+1. Download the source ZIP linked above, then extract it with **Extract All** in Windows File Explorer.
+2. Open the extracted folder containing **OPEN WEBSITE.html**.
 3. Double-click **OPEN WEBSITE.html**. The website opens in your browser and works offline.
 
 To edit in VS Code, open the extracted project folder. The website files are in `dist/`. To serve them from VS Code, open **Terminal → New Terminal**, run `python -m http.server 8000 --bind 127.0.0.1` from the project folder, and go to http://127.0.0.1:8000/dist/. Press Ctrl+C to stop.
@@ -31,7 +33,7 @@ The script reads the three original Earth Engine CSVs in `data/`. It writes `dat
 
 ## Method and sources
 
-- `data/` contains the supplied CSVs and the original EDA script. `sources/` contains the supplied report, EDA PDF, and both slide decks.
+- `data/` contains the supplied CSVs and the original EDA script. The companion reports and slides are kept with the local coursework.
 - Snapshot comparisons cover sampled locations. Paired comparisons require the same exact coordinate in all three snapshots. The hotspot cutoff is fixed at the cleaned 2015 90th percentile. Maps plot individual sample coordinates with no interpolation or administrative boundaries.
 - The regression evaluation uses NDVI, NDBI, NDWI and elevation as covariates. The target is LST_C. Coordinate blocks are defined by flooring latitude and longitude divided by 0.02. A seeded group split holds out the same block IDs across years. The browser calculator uses a separate linear refit on all cleaned rows for the chosen snapshot.
 - The earlier SHAP results are in `dist/reference/`. The archive used a different 2025 export. The website's current statistics and model scores are calculated from the three supplied CSVs.
